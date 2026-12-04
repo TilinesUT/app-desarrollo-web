@@ -1,9 +1,7 @@
-import { Router } from "express";
-import { Estancia } from "../models/estancias.js";
-import { Huesped } from "../models/huespedes.js";
-import { Habitacion } from "../models/habitaciones.js";
-
-var router = Router();
+var router = require("express").Router();
+var Estancia = require("../models/estancias").Estancia;
+var Huesped = require("../models/huespedes").Huesped;
+var Habitacion = require("../models/habitaciones").Habitacion;
 
 router.get("/", async function (req, res) {
     var estancias = await Estancia.findAll();
@@ -178,4 +176,4 @@ router.post("/eliminar/:id", async function (req, res) {
     res.redirect("/estancias");
 });
 
-export default router;
+module.exports = router;
