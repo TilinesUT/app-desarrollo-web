@@ -1,0 +1,31 @@
+<form method="post" action="<%= accion %>">
+    <% if (registro) { %>
+        <input type="hidden" name="id" value="<%= registro.id %>">
+    <% } %>
+    <div class="mb-2">
+        <label for="estanciaFechaInicio" class="form-label">Fecha inicio</label>
+        <input type="datetime-local" class="form-control" id="estanciaFechaInicio" name="fecha_inicio" value="<%= registro ? registro.fecha_inicio : "" %>" required>
+    </div>
+    <div class="mb-2">
+        <label for="estanciaFechaFin" class="form-label">Fecha fin</label>
+        <input type="datetime-local" class="form-control" id="estanciaFechaFin" name="fecha_fin" value="<%= registro ? registro.fecha_fin : "" %>" required>
+    </div>
+    <div class="mb-2">
+        <label for="estanciaHabitacion" class="form-label">Habitacion</label>
+        <select class="form-select" id="estanciaHabitacion" name="id_habitacion">
+            <option value="">Selecciona una habitacion</option>
+            <% habitaciones.forEach(function (habitacion) { %>
+                <option value="<%= habitacion.id %>" <%= registro && String(registro.id_habitacion) === String(habitacion.id) ? "selected" : "" %>>Habitacion <%= habitacion.id %> - $<%= habitacion.coste %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-2">
+        <label for="estanciaHuespedes" class="form-label">Huespedes</label>
+        <select multiple size="5" class="form-select" id="estanciaHuespedes" name="huespedes_ids">
+            <% huespedes.forEach(function (huesped) { %>
+                <option value="<%= huesped.id %>" <%= registro && registro.huespedes_ids && registro.huespedes_ids.indexOf(huesped.id) !== -1 ? "selected" : "" %>><%= huesped.nombre %></option>
+            <% }) %>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include("../components/head") %>
+
+    <main class="d-flex">
+        <%- include("../components/menu", { seleccion: "huespedes" }) %>
+
+        <aside class="d-grid p-3 w-100">
+            <div class="row">
+                <div class="col">
+                    <%- include("../components/tabla", {
+                        encabezados: ["id", "nombre", "edad", "curp", "telefono", "ine", "id_estancia"],
+                        valores,
+                        acciones: "huespedes"
+                    }) %>
+                </div>
+                <div class="col-auto d-flex flex-column gap-2">
+                    <a href="/huespedes/crear" class="btn btn-dark bg-gradient px-5 py-2">Registrar huesped</a>
+                </div>
+            </div>
+        </aside>
+    </main>
+</html>

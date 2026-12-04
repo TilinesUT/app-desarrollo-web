@@ -1,0 +1,29 @@
+<div class="h-100 border border-dark border-2 border-top-0 rounded-bottom-4">
+    <table class="table table-striped w-100">
+        <thead>
+            <tr>
+                <% encabezados.forEach(function(encabezado) { %>
+                    <th class="p-2 bg-dark text-white"><%= encabezado.toUpperCase() %></th>
+                <% }) %>
+                <% if (typeof acciones !== "undefined" && acciones) { %>
+                    <th class="p-2 bg-dark text-white">ACCIONES</th>
+                <% } %>
+            </tr>
+        </thead>
+        <tbody>
+            <% valores.forEach(function(valor) { %>
+                <tr>
+                    <% encabezados.forEach(function(encabezado) { %>
+                        <td><%= valor[encabezado.toLowerCase()] %></td>
+                    <% }) %>
+                    <% if (typeof acciones !== "undefined" && acciones) { %>
+                        <td>
+                            <a href="/<%= acciones %>/modificar/<%= valor.id %>" class="btn btn-warning btn-sm">Modificar</a>
+                            <a href="/<%= acciones %>/eliminar/<%= valor.id %>" class="btn btn-danger btn-sm">Eliminar</a>
+                        </td>
+                    <% } %>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>

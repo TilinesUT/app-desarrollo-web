@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include("../components/head") %>
+
+    <main class="d-flex">
+        <%- include("../components/menu", { seleccion: seleccion }) %>
+
+        <aside class="d-grid p-3 w-100">
+            <div class="card w-100 border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h2 class="fs-4 mb-0"><%= titulo %></h2>
+                </div>
+                <div class="card-body">
+                    <p>¿Seguro que deseas eliminar este registro?</p>
+                    <p class="fw-bold"><%= detalle %></p>
+                    <form method="post" action="<%= accion %>" class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                        <a href="/<%= seleccion %>" class="btn btn-secondary">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </aside>
+    </main>
+</html>

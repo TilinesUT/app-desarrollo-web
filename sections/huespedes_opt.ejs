@@ -1,0 +1,26 @@
+<form method="post" action="<%= accion %>">
+    <% if (registro) { %>
+        <input type="hidden" name="id" value="<%= registro.id %>">
+    <% } %>
+    <div class="mb-2">
+        <label for="huespedNombre" class="form-label">Nombre</label>
+        <input class="form-control" id="huespedNombre" name="nombre" value="<%= registro ? registro.nombre : "" %>" required>
+    </div>
+    <div class="mb-2">
+        <label for="huespedEdad" class="form-label">Edad</label>
+        <input type="number" class="form-control" id="huespedEdad" name="edad" value="<%= registro ? registro.edad : "" %>" required>
+    </div>
+    <div class="mb-2">
+        <label for="huespedCurp" class="form-label">CURP</label>
+        <input class="form-control" id="huespedCurp" name="curp" value="<%= registro && registro.curp ? registro.curp : "" %>">
+    </div>
+    <div class="mb-2">
+        <label for="huespedTelefono" class="form-label">Telefono</label>
+        <input class="form-control" id="huespedTelefono" name="telefono" value="<%= registro && registro.telefono ? registro.telefono : "" %>">
+    </div>
+    <div class="mb-2">
+        <label for="huespedIne" class="form-label">INE</label>
+        <input class="form-control" id="huespedIne" name="ine" value="<%= registro && registro.ine ? registro.ine : "" %>">
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
