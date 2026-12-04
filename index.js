@@ -1,4 +1,5 @@
 var express = require("express");
+require("dotenv").config();
 
 var estanciasRoutes = require("./routes/estancias");
 var huespedesRoutes = require("./routes/huespedes");
